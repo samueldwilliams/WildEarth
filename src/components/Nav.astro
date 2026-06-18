@@ -1,0 +1,25 @@
+---
+const navItems = [
+	{ href: '/', label: 'Home' },
+	{ href: '/about/', label: 'About' },
+	{ href: '/portfolio/', label: 'Portfolio' },
+	{ href: '/contact/', label: 'Contact' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string) {
+	const normalized = href.replace(/\/$/, '') || '/';
+	return currentPath === normalized;
+}
+---
+
+<nav class="site-nav" aria-label="Main">
+	{
+		navItems.map(({ href, label }) => (
+			<a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+				{label}
+			</a>
+		))
+	}
+</nav>
